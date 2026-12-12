@@ -618,8 +618,8 @@
                 price: plan.price
             });
 
-            // Root-absolute path — matches the style used in signin.html
-            window.location.href = '/backend/signin.html?' + params.toString();
+            // Files are served flat from the deploy root — no /backend prefix
+            window.location.href = '/signin.html?' + params.toString();
         }
     </script>
 
