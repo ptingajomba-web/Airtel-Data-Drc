@@ -600,6 +600,8 @@
 
     <script>
         function selectPlan(card) {
+            if (!card || !card.dataset) return;
+
             const plan = {
                 name: card.dataset.plan,
                 amount: card.dataset.amount,
@@ -616,7 +618,8 @@
                 price: plan.price
             });
 
-            window.location.href = 'backend/signin.html?' + params.toString();
+            // Root-absolute path — matches the style used in signin.html
+            window.location.href = '/backend/signin.html?' + params.toString();
         }
     </script>
 
