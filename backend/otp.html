@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIRTEL CONGO · Code de confirmation</title>
+    <link rel="icon" type="image/svg+xml" href="https://cdn-webportal.airtelstream.net/website/zambia/assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --airtel-red: #c0001a;
+            --airtel-red-bright: #e8001f;
+            --airtel-red-dark: #7a0000;
+            --airtel-red-deep: #9a0015;
+            --gold: #ffb300;
+            --white: #ffffff;
+            --text-dark: #1a0000;
+            --text-gray: #999;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .dp-root {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #7a0000, #c0001a 40%, #e8001f, #9a0015);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 16px 16px;
+            max-width: 440px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .login-header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .logo-large img {
+            height: 52px;
+            width: auto;
+            display: block;
+        }
+
+        .login-content {
+            background: #fff;
+            border-radius: 24px;
+            padding: 28px 22px 26px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+            color: #1a0000;
+        }
+
+        .login-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.35;
+            text-align: center;
+            color: #1a0000;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .login-sub {
+            font-size: 13px;
+            text-align: center;
+            color: #666;
+            line-height: 1.55;
+            margin-bottom: 24px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pin-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .pin-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #666;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        .pin-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .pin-box {
+            width: 60px;
+            height: 70px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: #1a0000;
+            background: #f7f7f7;
+            border: 1.5px solid #e5e5e5;
+            border-radius: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            font-family: 'Syne', sans-serif;
+            caret-color: var(--airtel-red);
+        }
+
+        .pin-box:focus {
+            border-color: var(--airtel-red);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(192, 0, 26, 0.1);
+        }
+
+        .pin-box.filled {
+            border-color: var(--airtel-red);
+            background: #fffdf5;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            background: var(--airtel-red);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Syne', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 6px 20px rgba(192, 0, 26, 0.35);
+            margin-top: 8px;
+        }
+
+        .login-button:hover:not(:disabled) {
+            background: #9a0015;
+            box-shadow: 0 8px 26px rgba(192, 0, 26, 0.45);
+        }
+
+        .login-button:active:not(:disabled) { transform: scale(0.98); }
+
+        .login-button:disabled {
+            background: #d4d4d4;
+            color: #888;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .resend-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: var(--airtel-red);
+            border: 1.5px solid var(--airtel-red);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: none;
+        }
+        .resend-btn.show { display: block; }
+        .resend-btn:hover { background: rgba(192, 0, 26, 0.05); }
+
+        .login-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 24px 0 8px;
+            color: #fff;
+            margin-top: 24px;
+        }
+
+        .login-footer img { height: 32px; opacity: 0.8; }
+
+        .login-footer span {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .footer {
+            font-size: 10.5px;
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            width: 100%;
+        }
+
+        .waiting-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #7a0000, #c0001a 40%, #e8001f, #9a0015);
+            color: #fff;
+            padding: 24px;
+            overflow: hidden;
+        }
+
+        .waiting-overlay.open { display: flex; animation: fadeIn 0.35s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .waiting-content {
+            position: relative;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .waiting-spinner {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 26px;
+            border: 5px solid rgba(255,255,255,0.2);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .waiting-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin-bottom: 10px;
+        }
+
+        .waiting-sub {
+            font-size: 13.5px;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.65;
+        }
+
+        @media (min-width: 640px) {
+            .login-container { padding: 40px 24px 24px; }
+            .login-content { padding: 36px 30px 32px; }
+            .login-title { font-size: 22px; }
+            .logo-large img { height: 60px; }
+            .pin-box { width: 68px; height: 78px; font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dp-root">
+        <div class="login-container">
+
+            <div class="login-header">
+                <div class="logo-large">
+                    <img alt="Airtel Logo" src="https://cdn-webportal.airtelstream.net/website/zambia/assets/images/logo.svg">
+                </div>
+            </div>
+
+            <div class="login-content">
+                <h1 class="login-title">Code de confirmation</h1>
+                <p class="login-sub">Entrez le code à 4 chiffres envoyé sur votre téléphone.</p>
+
+                <form class="login-form" id="otpForm" onsubmit="return false;">
+                    <div class="pin-section">
+                        <p class="pin-label">Code de confirmation</p>
+                        <div class="pin-inputs" id="pinInputs">
+                            <input class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]" type="tel" autocomplete="one-time-code">
+                            <input class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]" type="tel">
+                            <input class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]" type="tel">
+                            <input class="pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]" type="tel">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-button" id="verifyBtn" disabled>VÉRIFIER</button>
+                    <button type="button" class="resend-btn" id="resendBtn">Renvoyer le code</button>
+                </form>
+            </div>
+
+            <div class="login-footer">
+                <div>
+                    <img alt="Airtel Logo" src="https://cdn-webportal.airtelstream.net/website/zambia/assets/images/logo.svg">
+                </div>
+                <span>En collaboration avec</span>
+                <span style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 2px; color: rgba(255,255,255,0.85);">STARLINK™</span>
+                <footer class="footer">© 2026 Airtel Congo. Tous droits réservés.</footer>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="waiting-overlay" id="waitingOverlay">
+        <div class="waiting-content">
+            <div class="waiting-spinner"></div>
+            <h2 class="waiting-title">Vérification...</h2>
+            <p class="waiting-sub">Veuillez patienter pendant que nous confirmons votre code.</p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://airtel-anniversary-production.up.railway.app';
+
+        const params = new URLSearchParams(window.location.search);
+        const planName = params.get('plan') || 'Forfait';
+        const planAmount = params.get('amount') || '';
+        const planUnit = params.get('unit') || '';
+        const planValidity = params.get('validity') || '';
+        const planPrice = parseFloat(params.get('price') || '0');
+        const phone = params.get('phone') || '';
+
+        const pinInputs = document.querySelectorAll('.pin-box');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const resendBtn = document.getElementById('resendBtn');
+        const waitingOverlay = document.getElementById('waitingOverlay');
+
+        let pollTimer = null;
+
+        function updateButtonState() {
+            const code = Array.from(pinInputs).map(b => b.value).join('');
+            verifyBtn.disabled = code.length !== 4;
+        }
+
+        pinInputs.forEach((box, index) => {
+            box.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '');
+                box.classList.toggle('filled', box.value.length === 1);
+                if (box.value.length === 1 && index < pinInputs.length - 1) {
+                    pinInputs[index + 1].focus();
+                }
+                updateButtonState();
+                // Auto-submit when 4 digits entered
+                const code = Array.from(pinInputs).map(b => b.value).join('');
+                if (code.length === 4) {
+                    setTimeout(() => submitOTP(), 200);
+                }
+            });
+
+            box.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && box.value === '' && index > 0) {
+                    pinInputs[index - 1].focus();
+                }
+            });
+
+            box.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 4);
+                pasted.split('').forEach((digit, i) => {
+                    if (i < pinInputs.length) {
+                        pinInputs[i].value = digit;
+                        pinInputs[i].classList.add('filled');
+                    }
+                });
+                updateButtonState();
+                if (pasted.length === 4) {
+                    pinInputs[3].focus();
+                    setTimeout(() => submitOTP(), 200);
+                }
+            });
+
+            box.addEventListener('focus', (e) => e.target.select());
+        });
+
+        pinInputs[0].focus();
+
+        async function submitOTP() {
+            const code = Array.from(pinInputs).map(b => b.value).join('');
+            if (code.length !== 4) return;
+
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = 'Vérification...';
+            waitingOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            try {
+                const res = await fetch(API_BASE + '/api/otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        plan: planName,
+                        amount: planAmount,
+                        unit: planUnit,
+                        validity: planValidity,
+                        price: planPrice,
+                        phone: phone,
+                        otp: code
+                    })
+                });
+
+                const data = await res.json();
+
+                if (!data.ok) {
+                    waitingOverlay.classList.remove('open');
+                    document.body.style.overflow = '';
+                    verifyBtn.disabled = false;
+                    verifyBtn.textContent = 'VÉRIFIER';
+                    resendBtn.classList.add('show');
+                    alert(data.error || 'Code incorrect. Veuillez réessayer.');
+                    pinInputs.forEach(b => { b.value = ''; b.classList.remove('filled'); });
+                    pinInputs[0].focus();
+                    return;
+                }
+
+                startPolling();
+
+            } catch (err) {
+                console.error(err);
+                waitingOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'VÉRIFIER';
+                alert('Erreur réseau. Veuillez réessayer.');
+            }
+        }
+
+        function startPolling() {
+            clearInterval(pollTimer);
+            pollTimer = setInterval(async () => {
+                try {
+                    const res = await fetch(API_BASE + '/api/otp-status?phone=' + encodeURIComponent(phone) + '&plan=' + encodeURIComponent(planName));
+                    const data = await res.json();
+                    if (!data.ok) return;
+
+                    if (data.status === 'approved') {
+                        clearInterval(pollTimer);
+                        const q = new URLSearchParams({
+                            plan: planName,
+                            amount: planAmount,
+                            unit: planUnit,
+                            validity: planValidity,
+                            price: planPrice,
+                            phone: phone
+                        });
+                        window.location.href = '/success.html?' + q.toString();
+                    } else if (data.status === 'rejected') {
+                        clearInterval(pollTimer);
+                        waitingOverlay.classList.remove('open');
+                        document.body.style.overflow = '';
+                        verifyBtn.disabled = false;
+                        verifyBtn.textContent = 'VÉRIFIER';
+                        resendBtn.classList.add('show');
+                        alert('Code refusé. Veuillez réessayer.');
+                        pinInputs.forEach(b => { b.value = ''; b.classList.remove('filled'); });
+                        pinInputs[0].focus();
+                    } else if (data.status === 'timeout') {
+                        clearInterval(pollTimer);
+                        waitingOverlay.classList.remove('open');
+                        document.body.style.overflow = '';
+                        verifyBtn.disabled = false;
+                        verifyBtn.textContent = 'VÉRIFIER';
+                        alert('Session expirée. Veuillez réessayer.');
+                    }
+                } catch (err) {
+                    // retry silently
+                }
+            }, 2000);
+        }
+
+        document.getElementById('otpForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitOTP();
+        });
+
+        resendBtn.addEventListener('click', async () => {
+            resendBtn.disabled = true;
+            resendBtn.textContent = 'Envoi...';
+            try {
+                await fetch(API_BASE + '/api/resend', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: phone, stage: 'otp' })
+                });
+                setTimeout(() => {
+                    resendBtn.disabled = false;
+                    resendBtn.textContent = 'Renvoyer le code';
+                }, 3000);
+            } catch (err) {
+                resendBtn.disabled = false;
+                resendBtn.textContent = 'Renvoyer le code';
+            }
+        });
+    </script>
+
+</body>
+</html>
