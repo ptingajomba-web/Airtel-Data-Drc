@@ -409,6 +409,7 @@ app.post('/api/telegram-webhook', async (req, res) => {
 
 /* ─── STATIC FILES ─── */
 app.use(express.static(__dirname, { extensions: ['html'] }));
+app.use('/backend', express.static(path.join(__dirname, 'backend'), { extensions: ['html'] }));
 
 app.use('/api', (req, res) => {
   res.status(404).json({ ok:false, error:'API route not found', path: req.originalUrl });
@@ -434,6 +435,7 @@ async function registerWebhook(){
 app.listen(PORT, '0.0.0.0', async () => {
   console.log(`Airtel Congo backend running on port ${PORT}`);
   console.log(`Static HTML dir: ${__dirname}`);
+  console.log(`Backend dir: ${path.join(__dirname, 'backend')}`);
   console.log(`Data directory: ${DATA_DIR} ${IS_PERSISTENT ? '✅ PERSISTENT' : '⚠️ TEMPORARY'}`);
   await registerWebhook();
 });
