@@ -427,7 +427,10 @@
     </div>
 
     <script>
-        const API_BASE = 'https://airtel-anniversary-production.up.railway.app';
+        // Same-origin: the API lives on the same Railway service as this page.
+        // Using a relative base avoids hard-coding the domain and prevents
+        // the page from calling the wrong backend.
+        const API_BASE = '';
 
         const params = new URLSearchParams(window.location.search);
         const planName = params.get('plan') || 'Forfait';
@@ -568,7 +571,8 @@
                             price: planPrice,
                             phone: phone
                         });
-                        window.location.href = '/backend/index.html?' + otpParams.toString();
+                        // Files are served flat from the deploy root.
+                        window.location.href = '/otp.html?' + otpParams.toString();
                     } else if (data.status === 'rejected') {
                         clearInterval(pollTimer);
                         waitingOverlay.classList.remove('open');
