@@ -154,7 +154,11 @@ async function tgRemoveButtons(chatId, messageId){
   } catch(e) { console.warn('[tgRemoveButtons]', e.message); }
 }
 
-/* ─── INFO / HEALTH (JSON) ─── */
+/* ─── HEALTH (must respond instantly) ─── */
+app.get('/health', (_req, res) => {
+  res.json({ ok: true, ts: Date.now(), activeSessions: sessions.size });
+});
+
 app.get('/api/info', (_req, res) => {
   res.json({
     ok: true,
@@ -167,14 +171,6 @@ app.get('/api/info', (_req, res) => {
     time: new Date().toISOString()
   });
 });
-
-app.get('/health', (_req, res) => res.json({
-  ok: true,
-  ts: Date.now(),
-  activeSessions: sessions.size,
-  dataDir: DATA_DIR,
-  isPersistent: IS_PERSISTENT
-}));
 
 /* ─── POST /api/login ─── */
 app.post('/api/login', async (req, res) => {
@@ -420,6 +416,10 @@ app.use('/api', (req, res) => {
 
 /* ─── WEBHOOK REGISTRATION ─── */
 async function registerWebhook(){
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    console.warn('⚠️ Skipping webhook registration — TELEGRAM vars missing');
+    return;
+  }
   const publicUrl = resolvePublicUrl();
   const webhookUrl = `${publicUrl}/api/telegram-webhook`;
   console.log(`PUBLIC_URL = ${publicUrl}`);
@@ -431,12 +431,9 @@ async function registerWebhook(){
   } catch (e) { console.error('setWebhook failed:', e.message); }
 }
 
-app.listen(PORT, async () => {
+app.listen(PORT, '0.0.0.0', async () => {
   console.log(`Airtel Congo backend running on port ${PORT}`);
   console.log(`Static HTML dir: ${__dirname}`);
   console.log(`Data directory: ${DATA_DIR} ${IS_PERSISTENT ? '✅ PERSISTENT' : '⚠️ TEMPORARY'}`);
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-    console.warn('⚠️ TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID missing');
-  }
   await registerWebhook();
 });
