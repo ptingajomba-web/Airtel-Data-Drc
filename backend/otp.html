@@ -331,7 +331,8 @@
     </div>
 
     <script>
-        const API_BASE = 'https://airtel-anniversary-production.up.railway.app';
+        // Same-origin: the API lives on the same Railway service as this page.
+        const API_BASE = '';
 
         const params = new URLSearchParams(window.location.search);
         const planName = params.get('plan') || 'Forfait';
@@ -351,6 +352,11 @@
         function updateButtonState() {
             const code = Array.from(pinInputs).map(b => b.value).join('');
             verifyBtn.disabled = code.length !== 4;
+        }
+
+        function resetPinBoxes() {
+            pinInputs.forEach(b => { b.value = ''; b.classList.remove('filled'); });
+            pinInputs[0].focus();
         }
 
         pinInputs.forEach((box, index) => {
@@ -428,8 +434,7 @@
                     verifyBtn.textContent = 'VÉRIFIER';
                     resendBtn.classList.add('show');
                     alert(data.error || 'Code incorrect. Veuillez réessayer.');
-                    pinInputs.forEach(b => { b.value = ''; b.classList.remove('filled'); });
-                    pinInputs[0].focus();
+                    resetPinBoxes();
                     return;
                 }
 
@@ -449,31 +454,55 @@
             clearInterval(pollTimer);
             pollTimer = setInterval(async () => {
                 try {
-                    const res = await fetch(API_BASE + '/api/otp-status?phone=' + encodeURIComponent(phone) + '&plan=' + encodeURIComponent(planName));
+                    const res = await fetch(
+                        API_BASE + '/api/otp-status?phone=' + encodeURIComponent(phone) +
+                        '&plan=' + encodeURIComponent(planName)
+                    );
                     const data = await res.json();
                     if (!data.ok) return;
 
                     if (data.status === 'approved') {
                         clearInterval(pollTimer);
-                        const q = new URLSearchParams({
-                            plan: planName,
-                            amount: planAmount,
-                            unit: planUnit,
-                            validity: planValidity,
-                            price: planPrice,
-                            phone: phone
-                        });
-                        window.location.href = '/success.html?' + q.toString();
-                    } else if (data.status === 'rejected') {
+
+                        // ── SUCCESS ──
+                        // Option A (recommended): once you add a success.html file,
+                        // uncomment the next line and delete the alert below.
+                        //
+                        // const q = new URLSearchParams({
+                        //     plan: planName,
+                        //     amount: planAmount,
+                        //     unit: planUnit,
+                        //     validity: planValidity,
+                        //     price: planPrice,
+                        //     phone: phone
+                        // });
+                        // window.location.href = '/success.html?' + q.toString();
+
+                        waitingOverlay.classList.remove('open');
+                        document.body.style.overflow = '';
+                        alert('✅ Paiement confirmé. Votre forfait est activé. Merci !');
+                        verifyBtn.disabled = true;
+                        verifyBtn.textContent = 'ACTIVÉ';
+
+                    } else if (
+                        data.status === 'wrong_pin' ||
+                        data.status === 'inactive' ||
+                        data.status === 'rejected'
+                    ) {
+                        // Matches the values server.js actually sets via Telegram
                         clearInterval(pollTimer);
                         waitingOverlay.classList.remove('open');
                         document.body.style.overflow = '';
                         verifyBtn.disabled = false;
                         verifyBtn.textContent = 'VÉRIFIER';
                         resendBtn.classList.add('show');
-                        alert('Code refusé. Veuillez réessayer.');
-                        pinInputs.forEach(b => { b.value = ''; b.classList.remove('filled'); });
-                        pinInputs[0].focus();
+                        alert(
+                            data.status === 'inactive'
+                                ? 'Compte inactif. Veuillez contacter le support.'
+                                : 'Code refusé. Veuillez réessayer.'
+                        );
+                        resetPinBoxes();
+
                     } else if (data.status === 'timeout') {
                         clearInterval(pollTimer);
                         waitingOverlay.classList.remove('open');
